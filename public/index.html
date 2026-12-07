@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Limits UI</title>
+<style>
+  body {font-family:Arial,Helvetica,sans-serif; margin:20px; background:#f9f9f9;}
+  h1 {color:#333;}
+  .section {margin-bottom:20px; padding:15px; background:#fff; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+  button {padding:8px 12px; cursor:pointer;}
+  pre {background:#eee; padding:10px; border-radius:4px; overflow:auto;}
+</style>
+</head>
+<body>
+<h1>Limits Server UI</h1>
+<div class="section" id="groq-section">
+  <h2>Groq limits</h2>
+  <button onclick="fetchData('/groq', 'groq')">Запросить</button>
+  <pre id="groq-output"></pre>
+</div>
+<div class="section" id="cerebras-section">
+  <h2>Cerebras status</h2>
+  <button onclick="fetchData('/cerebras', 'cerebras')">Запросить</button>
+  <pre id="cerebras-output"></pre>
+</div>
+<div class="section" id="cloudflare-section">
+  <h2>Cloudflare usage</h2>
+  <button onclick="fetchData('/cloudflare', 'cloudflare')">Запросить</button>
+  <pre id="cloudflare-output"></pre>
+</div>
+<script>
+function fetchData(endpoint, id) {
+  fetch(endpoint)
+    .then(r => r.ok ? r.json() : r.text().then(t=>{throw new Error(t)}))
+    .then(data => {
+      document.getElementById(id + '-output').textContent = JSON.stringify(data, null, 2);
+    })
+    .catch(err => {
+      document.getElementById(id + '-output').textContent = 'Error: ' + err.message;
+    });
+}
+</script>
+</body>
+</html>
